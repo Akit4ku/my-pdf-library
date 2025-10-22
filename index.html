@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My PDF Library</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <img src="https://pric.unive.it/fileadmin/user_upload/PythiaPlus/400x200/cafoscari.png" alt="Ca' Foscari University Logo" class="logo" />
+    <h1>Ca' Foscari e-Tourism Resource Library</h1>
+    <button id="theme-toggle" onclick="toggleTheme()">🌞 Light / 🌙 Dark</button>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="searchBar" placeholder="Search for a document..." onkeyup="searchPDFs()" />
+  </div>
+
+  <h1>My PDF Library</h1>
+
+<p class="intro-box">
+  Hi, I'm probably your classmate Akira, and this is the site I made for everyone,
+  to see, modify and download the summaries of the various slides on Moodle.
+  Of course we are still working on it, so if you have anything to share, or improve,
+  please send me your files or photos so we can make a bigger shared and more detailed summary!
+Contact me: +39 328 698 7069
+</p>
+
+
+
+<p class="welcome-text">
+  Welcome! Here you can view or download my study materials by module.
+</p>
+
+
+  <!-- MODULE 1 -->
+  <div class="module-card">
+    <h2>Module 1: Computers</h2>
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+      <span class="progress-text">0%</span>
+    </div>
+    <ul>
+      <li><span>Computer science</span>
+        <a href="docs/module 1/Computer science.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 1/Computer science.pdf" download class="btn download">⬇ Download</a>
+      </li>
+      <li><span>Representing numbers</span>
+        <a href="docs/module 1/Representing Numbers.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 1/Representing Numbers.pdf" download class="btn download">⬇ Download</a>
+      </li>
+      <li><span>Structure of a computer</span>
+        <a href="docs/module 1/Structure of a computer.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 1/Structure of a computer.pdf" download class="btn download">⬇ Download</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="module-card">
+    <h2>Module 2: Algorithms, Data Structures, and Programming</h2>
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+      <span class="progress-text">0%</span>
+    </div>
+    <ul>
+      <li><span>Algorithms</span>
+        <a href="docs/module 2/Algorithm.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 2/Algorithm.pdf" download class="btn download">⬇ Download</a>
+      </li>
+      <li><span>Data structures</span>
+        <a href="docs/module 2/Data structures.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 2/Data structures.pdf" download class="btn download">⬇ Download</a>
+      </li>
+      <li><span>Databases</span>
+        <a href="docs/module 2/Databases.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 2/Databases.pdf" download class="btn download">⬇ Download</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div class="module-card">
+    <h2>Module 3: Networks</h2>
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+      <span class="progress-text">0%</span>
+    </div>
+    <ul>
+      <li><span>Computer Networks</span>
+        <a href="docs/module 3/Networks.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 3/Networks.pdf" download class="btn download">⬇ Download</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div class="module-card">
+    <h2>Module 4: Labs</h2>
+    <div class="progress-container">
+      <div class="progress-bar"></div>
+      <span class="progress-text">0%</span>
+    </div>
+    <ul>
+      <li><span>Phyton 1</span>
+        <a href="docs/module 4/Phyton 1.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 4/Phyton 1.pdf" download class="btn download">⬇ Download</a>
+      </li>
+      <li><span>Phyton 2</span>
+        <a href="docs/module 4/Phyton 2.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 4/Phyton 2.pdf" download class="btn download">⬇ Download</a>
+      </li>
+      <li><span>Phyton 3</span>
+        <a href="docs/module 4/Phyton 3.pdf" target="_blank" class="btn preview">👁 Preview</a>
+        <a href="docs/module 4/Phyton 3.pdf" download class="btn download">⬇ Download</a>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    function searchPDFs() {
+      const input = document.getElementById('searchBar').value.toLowerCase();
+      const modules = document.querySelectorAll('.module-card');
+
+      modules.forEach(module => {
+        const moduleTitle = module.querySelector('h2').textContent.toLowerCase();
+        const links = module.querySelectorAll('a');
+        let matchFound = false;
+
+        if (moduleTitle.includes(input)) {
+          matchFound = true;
+          links.forEach(link => (link.parentElement.style.display = ''));
+        } else {
+          links.forEach(link => {
+            const text = link.textContent.toLowerCase();
+            if (text.includes(input)) {
+              link.parentElement.style.display = '';
+              matchFound = true;
+            } else {
+              link.parentElement.style.display = 'none';
+            }
+          });
+        }
+        module.style.display = matchFound ? '' : 'none';
+      });
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      body.classList.toggle('dark-mode');
+
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+    }
+
+    function initProgressTracking() {
+      const modules = document.querySelectorAll('.module-card');
+
+      modules.forEach((module, index) => {
+        const links = module.querySelectorAll('.preview, .download');
+        const progressBar = module.querySelector('.progress-bar');
+        const progressText = module.querySelector('.progress-text');
+        const moduleKey = `module-progress-${index}`;
+        let completed = JSON.parse(localStorage.getItem(moduleKey)) || [];
+
+        updateProgress();
+
+        links.forEach(link => {
+          link.addEventListener('click', () => {
+            const file = link.getAttribute('href');
+            if (!completed.includes(file)) {
+              completed.push(file);
+              localStorage.setItem(moduleKey, JSON.stringify(completed));
+              updateProgress();
+            }
+          });
+        });
+
+        function updateProgress() {
+          const total = links.length;
+          const done = completed.length;
+          const percent = Math.round((done / total) * 100);
+          progressBar.style.width = `${percent}%`;
+          progressText.textContent = `${done} of ${total} (${percent}%)`;
+        }
+      });
+    }
+
+    window.onload = () => {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') document.body.classList.add('dark-mode');
+      initProgressTracking();
+    };
+  </script>
+</body>
+</html>

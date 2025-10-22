@@ -1,0 +1,304 @@
+/* ========================================== */
+/*  BASE STYLES — LIGHT MODE DEFAULT           */
+/* ========================================== */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f7f8fa;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================== */
+/*  HEADER                                    */
+/* ========================================== */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border-bottom: 2px solid #e0e0e0;
+  padding: 15px 40px;
+}
+
+.logo {
+  height: 50px;
+}
+
+.site-header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+
+#theme-toggle {
+  background-color: #0078ff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s ease;
+}
+#theme-toggle:hover {
+  background-color: #005fd1;
+}
+
+/* ========================================== */
+/*  SEARCH BAR                                */
+/* ========================================== */
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+#searchBar {
+  width: 60%;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+#searchBar:focus {
+  width: 70%;
+  border-color: #0078ff;
+  box-shadow: 0 0 6px rgba(0, 120, 255, 0.3);
+  outline: none;
+}
+
+/* ========================================== */
+/*  MODULE CARDS                              */
+/* ========================================== */
+
+.module-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 30px auto;
+  width: 80%;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+.module-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.module-card h2 {
+  color: #0078ff;
+  border-bottom: 2px solid #0078ff30;
+  padding-bottom: 8px;
+  text-align: left;
+}
+
+/* ========================================== */
+/*  BUTTONS                                   */
+/* ========================================== */
+
+.btn {
+  display: inline-block;
+  margin: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.preview {
+  background-color: #f0f0f0;
+  color: #333;
+}
+.preview:hover {
+  background-color: #e0e0e0;
+}
+
+.download {
+  background-color: #0078ff;
+  color: white;
+}
+.download:hover {
+  background-color: #005fd1;
+}
+
+/* ========================================== */
+/*  PROGRESS BAR                              */
+/* ========================================== */
+
+.progress-container {
+  position: relative;
+  background: #e0e0e0;
+  border-radius: 10px;
+  height: 14px;
+  margin: 10px 0 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #0078ff, #00d4ff);
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.progress-text {
+  position: absolute;
+  right: 10px;
+  top: -22px;
+  font-size: 0.9em;
+  color: #555;
+}
+
+/* ========================================== */
+/*  ANIMATIONS                                */
+/* ========================================== */
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================== */
+/*  DARK MODE                                 */
+/* ========================================== */
+
+body.dark-mode {
+  background-color: #1e1e2f;
+  color: #f3f3f3;
+}
+
+.dark-mode .site-header {
+  background-color: #2a2a3d;
+  border-color: #3b3b54;
+}
+
+.dark-mode #theme-toggle {
+  background-color: #444;
+  color: #fff;
+}
+.dark-mode #theme-toggle:hover {
+  background-color: #555;
+}
+
+.dark-mode .module-card {
+  background: #2c2c44;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .progress-container {
+  background: #3b3b54;
+}
+
+.dark-mode .progress-text {
+  color: #ccc;
+}
+
+/* ========================================== */
+/*  RESPONSIVE DESIGN                         */
+/* ========================================== */
+
+/* ========================================== */
+/*  INTRO BOX (Akira's paragraph)              */
+/* ========================================== */
+.intro-box {
+  max-width: 70%;
+  margin: 30px auto;
+  padding: 20px 25px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.7;
+  transition: all 0.3s ease;
+}
+
+.intro-box:hover {
+  box-shadow: 0 6px 20px rgba(0, 120, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* ========================================== */
+/*  CENTER MAIN TITLE                         */
+/* ========================================== */
+h1 {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 2rem;
+  color: #0078ff;
+  letter-spacing: 0.5px;
+}
+body.dark-mode h1 {
+  color: #66b3ff;
+}
+
+
+
+/* Dark mode adaptation */
+body.dark-mode .intro-box {
+  background-color: rgba(44, 44, 68, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.08);
+}
+
+
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    padding: 15px 20px;
+    text-align: center;
+  }
+
+  #theme-toggle {
+    margin-top: 10px;
+  }
+
+  #searchBar {
+    width: 90%;
+  }
+
+  .module-card {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .module-card h2 {
+    font-size: 18px;
+    text-align: center;
+  }
+}
+
+
+/* ========================================== */
+/*  WELCOME TEXT                              */
+/* ========================================== */
+.welcome-text {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #333;
+  margin-top: 10px;
+}
+
+body.dark-mode .welcome-text {
+  color: #ddd;
+}
+
